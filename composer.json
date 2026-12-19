@@ -1,0 +1,32 @@
+{
+    "name": "vnrlabs/platform-hooks-laravel",
+    "description": "Synchronous Beehive hook runtime for Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "illuminate/log": "^13.0",
+        "illuminate/support": "^13.0",
+        "psr/log": "^3.0",
+        "vnrlabs/platform-contracts": "^1.0",
+        "vnrlabs/platform-hook-contracts": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\PlatformHooksLaravel\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "sh tests/install-host.sh"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VnrLabs\\Beehive\\PlatformHooksLaravel\\HookServiceProvider"
+            ]
+        }
+    }
+}
