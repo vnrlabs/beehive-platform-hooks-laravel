@@ -4,13 +4,13 @@
 
 ## Install and verify
 
-Use Composer to install the package in the host application. For development in this monorepo, configure root path repositories for Hooks Laravel, Hook Contracts and Platform Contracts. The [clean-host script](tests/install-host.sh) shows an example with the untagged packages mapped to `1.x-dev`. For release use stable compatible tags.
+Use Composer to install the package in the host application. For development from local checkouts, configure root path repositories for Hooks Laravel, Hook Contracts and Platform Contracts. The [clean-host script](tests/install-host.sh) shows an example with the untagged packages mapped to `1.x-dev`. For release use stable compatible tags.
 
 From this package directory on PHP 8.5, run:
 
 ```sh
 composer validate --strict --no-check-lock
-composer test
+composer --working-dir=tests/ci test
 ```
 
 The tests install a fresh Laravel 13 host through Composer and check provider discovery and native event behavior.
@@ -53,3 +53,7 @@ $total = $hooks->applyFilters('orders.total', 1200); // 1300
 ```
 
 The runtime works without Foundation, Identity, database or queue services. Publish native Laravel events or dispatch native jobs explicitly from the owning package when needed. The owning package controls transaction boundaries, after-commit behavior, queue configuration, retries and idempotency. Capture the immutable hook context and arguments before scheduling work if the originating snapshot is needed later.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
