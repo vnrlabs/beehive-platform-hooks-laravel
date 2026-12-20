@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Added the independently installable Laravel runtime package and discoverable provider.
 - Added lazy Laravel resolution for selected action and filter tags.
