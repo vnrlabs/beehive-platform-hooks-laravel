@@ -10,7 +10,7 @@ From this package directory on PHP 8.5, run:
 
 ```sh
 composer validate --strict --no-check-lock
-composer --working-dir=tests/ci test
+composer test
 ```
 
 The tests install a fresh Laravel 13 host through Composer and check provider discovery and native event behavior.
@@ -56,4 +56,4 @@ The runtime works without Foundation, Identity, database or queue services. Publ
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test` with PHP 8.5 and Composer. The fixture installs Hooks Laravel from the checkout and resolves Platform Contracts and Hook Contracts from public Packagist. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
